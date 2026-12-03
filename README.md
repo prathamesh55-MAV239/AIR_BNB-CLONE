@@ -1,115 +1,152 @@
-# WanderStay — Airbnb-Inspired Travel Stay Platform
+<div align="center">
 
-> A full-stack learning project for discovering and managing travel stays, built as part of my first full-stack development internship project.
+# ✦ WanderStay
 
-**WanderStay** is an Airbnb-inspired accommodation listing and booking platform. The goal is to build a polished, responsive experience where guests can explore places to stay and signed-in hosts can manage listings. The project is being developed with **Node.js, Express, MongoDB, and EJS**, with authentication, image uploads, and reviews as core learning goals.
+### Find your next somewhere.
 
-> **Project status:** In development. This repository is the starting point for the implementation and execution plan; features below describe the intended scope and should not be read as a claim that they are already complete.
+**A travel-stay marketplace concept, built from the ground up.**
 
-## Project goals
+Explore destination listings, share thoughtful reviews, and give hosts a clear way to manage their spaces—all in a polished, responsive full-stack experience.
 
-- Build a complete full-stack application, from database models to responsive user interfaces.
-- Practice RESTful routing, server-side rendering, authentication, authorization, and validation.
-- Create a clean, accessible, mobile-first interface inspired by modern travel marketplaces.
-- Learn to integrate third-party image storage and manage configuration securely.
-- Deliver work in small, testable milestones and document decisions along the way.
+<br />
 
-## Planned features
+![Project status](https://img.shields.io/badge/status-in%20development-f4a261?style=for-the-badge)
+![Node.js](https://img.shields.io/badge/Node.js-planned-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-planned-222222?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-planned-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 
-### Guest experience
-- Browse listings and view detailed property pages.
-- Search and filter listings as the project develops.
-- Register, sign in, and sign out securely.
-- Submit, view, and remove reviews where authorized.
-- Use the application on mobile, tablet, and desktop screens.
+<br />
 
-### Host experience
-- Create, edit, and delete listings with title, description, location, price, and images.
-- Upload and manage listing images through Cloudinary.
-- Restrict listing management to the listing owner.
+**An independent learning project inspired by travel marketplaces.**
 
-### Platform foundations
-- Persist users, listings, and reviews in MongoDB.
-- Use Passport.js for authentication and authorization flows.
-- Validate incoming data and show helpful error messages.
-- Keep secrets and environment-specific configuration out of version control.
-
-> Booking, payment, messaging, maps, and other marketplace features are possible future extensions—not assumed to be part of the initial scope. Prioritize a reliable core experience before adding more features.
-
-## Technology
-
-| Area | Planned technology |
-| --- | --- |
-| Server | Node.js, Express.js |
-| Views | EJS, HTML, CSS, JavaScript |
-| Database | MongoDB |
-| Authentication | Passport.js |
-| Image storage | Cloudinary |
-
-## Execution plan
-
-### Phase 1 — Plan and scaffold
-- [ ] Review requirements and define the minimum viable feature set.
-- [ ] Scaffold the Express application and establish a clear folder structure.
-- [ ] Configure environment variables and a local MongoDB connection.
-- [ ] Add a shared layout, navigation, and responsive design foundation.
-
-### Phase 2 — Listings
-- [ ] Design and validate the listing data model.
-- [ ] Build listing index, detail, create, edit, and delete flows.
-- [ ] Add image upload and storage integration.
-- [ ] Enforce ownership checks for listing changes.
-
-### Phase 3 — Accounts and reviews
-- [ ] Add registration, login, logout, and session handling.
-- [ ] Protect routes that require an authenticated user.
-- [ ] Add review creation and deletion with authorization checks.
-
-### Phase 4 — Quality and delivery
-- [ ] Test core flows, validation, authorization, and error handling.
-- [ ] Check responsive layouts and accessibility basics.
-- [ ] Add sample data or a seed script and document deployment.
-- [ ] Capture screenshots and update this README to reflect implemented functionality.
-
-## Getting started
-
-The application setup instructions will be finalized once the application scaffold and package scripts are in place. The project is intended to run with Node.js, npm, and access to a MongoDB database. Cloudinary credentials will be needed when image upload is implemented.
-
-When configuring the application, store credentials in a local environment file (for example, `.env`) and **never commit real secrets**. Add the environment file to `.gitignore`; provide a sanitized `.env.example` with variable names and placeholder values instead.
-
-## Suggested project structure
-
-The final structure may evolve as the implementation takes shape. A practical starting point is:
-
-```text
-.
-├── app.js                 # Express application setup
-├── server.js              # Application entry point
-├── models/                # MongoDB models
-├── routes/                # Express routes
-├── controllers/           # Request handlers
-├── views/                 # EJS templates and partials
-├── public/                # CSS, client-side JavaScript, and static assets
-├── middleware/            # Authentication, authorization, and error handling
-├── utils/                 # Shared helpers
-├── .env.example           # Documented environment variable names (no secrets)
-└── README.md
-```
-
-## Product direction
-
-The aim is to learn from the familiar patterns of travel-booking products while creating an original implementation: use your own project identity, code, copy, and visual details rather than copying protected branding or assets. For a strong submission, focus first on the essential user journeys, responsive behavior, accessibility, security, and a clear demonstration of what you built. A smaller, complete, well-tested product is usually more compelling than a large collection of unfinished features.
-
-## Contributing and feedback
-
-This is an internship learning project. Suggestions, bug reports, and constructive feedback are welcome through GitHub Issues. Please include clear reproduction steps for bugs.
-
-## License
-
-This project is distributed under the license in [`LICENSE`](LICENSE).
+</div>
 
 ---
 
-**Author:** [prathamesh55-MAV239](https://github.com/prathamesh55-MAV239)
+## A place to start
 
-*This is an independent educational project inspired by travel-listing platforms. It is not affiliated with or endorsed by Airbnb, Inc.*
+WanderStay is a full-stack project focused on the experience around finding and sharing a place to stay. The vision is simple: make it easy to discover interesting listings, understand what makes each one special, and give hosts the tools to keep their information up to date.
+
+The project is currently in its **planning and early development stage**. This README describes the product direction and execution plan; it does not imply that the planned features or local setup are already available.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Project** | WanderStay — Airbnb-inspired travel listings platform |
+| **Stage** | In development; implementation plan in progress |
+| **Planned stack** | Node.js · Express · MongoDB · EJS |
+| **Learning focus** | Full-stack application design, authentication, authorization, validation, and image uploads |
+| **Maintainer** | [@prathamesh55-MAV239](https://github.com/prathamesh55-MAV239) |
+
+## The experience we're building
+
+### For travelers
+- Browse listings and explore a dedicated page for each stay.
+- Create an account and share reviews and ratings.
+- Use a responsive interface designed for mobile, tablet, and desktop.
+
+### For hosts
+- Create, update, and remove their own listings.
+- Add listing photos through Cloudinary image storage.
+- Manage content with ownership checks and clear validation feedback.
+
+### The foundation
+- Persist users, listings, and reviews in MongoDB.
+- Render pages with EJS and serve the application with Express.
+- Use Passport.js for authentication and protected actions.
+- Keep configuration and credentials outside source control.
+
+> **Scope note:** Booking workflows, payments, messaging, maps, and other marketplace capabilities are possible future ideas—not part of the initial delivery commitment.
+
+## The planned stack
+
+| Layer | Technology | Role |
+| --- | --- | --- |
+| Runtime | Node.js | JavaScript server runtime |
+| Web framework | Express.js | Routing and application middleware |
+| Views | EJS | Server-rendered pages and reusable templates |
+| Data | MongoDB | Application data persistence |
+| Authentication | Passport.js | Sign-in and authentication flows |
+| Image storage | Cloudinary | Listing image uploads and storage |
+| Interface | HTML, CSS, JavaScript | Responsive user experience |
+
+*These technologies describe the intended architecture and may evolve as the project develops.*
+
+## Roadmap
+
+The work is planned in small, verifiable milestones. Progress will be reflected here as features become real.
+
+### 01 · Lay the groundwork
+- [ ] Define the first release and application structure.
+- [ ] Scaffold the Express server and establish project conventions.
+- [ ] Configure environment variables and a local MongoDB connection.
+- [ ] Create shared page layouts, navigation, and responsive foundations.
+
+### 02 · Bring listings to life
+- [ ] Define and validate the listing data model.
+- [ ] Build listing browse, detail, create, edit, and delete flows.
+- [ ] Integrate image uploads and Cloudinary storage.
+- [ ] Restrict listing changes to their owners.
+
+### 03 · Add community
+- [ ] Implement registration, sign-in, sign-out, and session handling.
+- [ ] Protect routes that require an authenticated account.
+- [ ] Add review creation and deletion with authorization checks.
+
+### 04 · Polish and share
+- [ ] Test core flows, validation, permissions, and error states.
+- [ ] Review accessibility basics and responsive behavior.
+- [ ] Add seed data and document setup and deployment.
+- [ ] Capture product screenshots and update this README with implemented features.
+
+## Getting started
+
+**There is no runnable application setup yet.** The repository is at the planning/early development stage, and the application scaffold and package scripts have not been added. Installation instructions will be published here once those are available.
+
+When development setup is introduced, configuration will be documented through a safe example file such as `.env.example`. Never commit real credentials or secret values.
+
+## Project structure
+
+The structure below is a **starting proposal**, not a description of files that already exist. It can change as implementation needs become clearer.
+
+```text
+.
+├── app.js                 # Express application configuration
+├── server.js              # Application entry point
+├── models/                # MongoDB data models
+├── routes/                # Express routes
+├── controllers/           # Request handlers
+├── views/                 # EJS templates and partials
+├── public/                # Static assets, styles, and client-side scripts
+├── middleware/            # Authentication, authorization, and error handling
+├── utils/                 # Shared helpers
+├── .env.example           # Documented variable names; no secrets
+└── README.md
+```
+
+## Principles
+
+- **Build the core well.** Prioritize reliable listing, account, and review flows before expanding scope.
+- **Make it usable everywhere.** Design for small screens first, with accessible interactions and clear feedback.
+- **Protect user data.** Validate input, check ownership, and keep secrets out of version control.
+- **Learn in the open.** Ship in milestones and keep project status and documentation honest.
+- **Create an original identity.** Take inspiration from familiar travel products without copying their branding, interface, or content.
+
+## Feedback and contributions
+
+This is an internship learning project. Constructive suggestions and bug reports are welcome through [GitHub Issues](https://github.com/prathamesh55-MAV239/AIR_BNB-CLONE/issues). For a bug report, include clear steps to reproduce the problem and the expected behavior.
+
+## License
+
+See the [LICENSE](LICENSE) file for licensing information.
+
+---
+
+<div align="center">
+
+**WanderStay** · A learning project by [@prathamesh55-MAV239](https://github.com/prathamesh55-MAV239)
+
+*Independent educational project. Not affiliated with or endorsed by Airbnb, Inc.*
+
+</div>
