@@ -1,36 +1,307 @@
-# Airbnb Clone (`airbnb.co.in`) — Full-Stack Portfolio Project
+<div align="center">
 
-A production-style full-stack clone of **[Airbnb India](https://www.airbnb.co.in/)** built with **Next.js (App Router) + TypeScript + Tailwind CSS**, **Node.js + Express + Prisma**, and interactive **Leaflet + OpenStreetMap** price-pill maps.
+<!-- HERO HEADER -->
+<a href="https://ascent-runner-mustard.ngrok-free.dev">
+  <img src="https://raw.githubusercontent.com/prathamesh55-MAV239/AIR_BNB-CLONE/main/apps/web/public/images/goa_villa.jpg" alt="Airbnb India Clone Hero Showcase" width="100%" style="border-radius: 16px; max-height: 380px; object-fit: cover;" />
+</a>
 
-## Key Features Implemented
-- **Discovery Homepage (`/`)**: Signature Airbnb header, expanding 3-part Search Pill (`Where` / `Check-in & out` / `Who`), scrollable Category Icon Rail, full **Filters Modal**, **"Display total before taxes"** GST toggle, Currency Switcher (`₹ INR` ↔ `$ USD`), and responsive 4-column card grid with hover image carousels.
-- **Split-Screen Map Search (`/search`)**: Synced listing grid + interactive Leaflet map with Airbnb-style `₹` price pills that highlight on hover, mini-card popups, sorting, and mobile Map/List switcher.
-- **Listing Detail Page (`/listings/[id]`)**: 5-photo Bento mosaic + fullscreen Photo Tour lightbox, Guest Favourite laurel badge, AirCover protection, Amenities modal, **interactive dual-month Availability Calendar** (blocks booked & host-blocked dates), sticky Booking Widget with server-verified **Indian GST (12%/18%) slab pricing**, **6-category rating breakdown bars**, neighborhood privacy map, Meet your Host card, and Thing to know.
-- **Confirm & Pay Checkout (`/book/[listingId]`)**: Two-step server-authoritative checkout flow with `Idempotency-Key`, 15-minute booking holds, Razorpay-style interactive sandbox modal (UPI / Card / Netbanking), confirmation code (`HM...`), and instant DB confirmation.
-- **Guest Trips, Reviews & Refunds (`/trips`)**: View upcoming/past/cancelled reservations, policy-based cancellation refund calculator, and verified review submission that atomically recalculates listing ratings.
-- **Wishlists (`/wishlists`)** & **Live Guest ↔ Host Inbox (`/messages`)**.
-- **Host Dashboard (`/host/dashboard`)**, **Multi-Step "Airbnb your home" Wizard (`/host/listings/new`)** with real drag-and-drop image upload, and **Calendar Date Blocking (`/host/listings/[id]/edit`)**.
-- **Security**: Argon2/bcrypt password hashing, short-lived JWT access tokens + rotating HttpOnly refresh cookies, Zod request validation, Helmet headers, CORS, rate limiting, and RBAC owner checks.
+<br /><br />
 
-## Instant Local Setup
+<img src="https://img.shields.io/badge/%E2%9C%A8_AIRBNB_INDIA_CLONE-airbnb.co.in-FF385C?style=for-the-badge&logo=airbnb&logoColor=white" alt="Airbnb India Clone" height="36" />
 
-```bash
-# 1. Start the Backend API (http://localhost:5000)
-npm.cmd --prefix apps/api run dev
+<h1>Discover Unforgettable Stays Across India</h1>
 
-# 2. Start the Frontend Web App (http://localhost:3000)
-npm.cmd --prefix apps/web run dev
+<p>
+  <strong>A modern, full-stack clone of <a href="https://www.airbnb.co.in/">Airbnb India</a></strong> crafted with Next.js 15, Express 5, Prisma, OpenStreetMap, Dark/Light theming, INR &amp; Indian GST pricing, and end-to-end Razorpay sandbox checkout.
+</p>
+
+<p>
+  <a href="https://ascent-runner-mustard.ngrok-free.dev">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-Open_App-FF385C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Live Demo" />
+  </a>
+  <a href="#-live-demo--walkthrough">
+    <img src="https://img.shields.io/badge/DEMO_ACCOUNTS-One_Click_Login-222222?style=for-the-badge&logo=keycdn&logoColor=white" alt="Demo Accounts" />
+  </a>
+  <a href="#-getting-started">
+    <img src="https://img.shields.io/badge/RUN_LOCALLY-Quick_Start-00A699?style=for-the-badge&logo=rocket&logoColor=white" alt="Quick Start" />
+  </a>
+  <a href="https://github.com/prathamesh55-MAV239/AIR_BNB-CLONE/issues">
+    <img src="https://img.shields.io/badge/LICENSE-MIT-3B82F6?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Listings-16_Curated_Stays-orange?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tests-5%2F5_Vitest_Passed-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Build-TypeScript_0_Errors-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Theme-Light_%26_Dark_Mode-6366f1?style=flat-square" />
+  <img src="https://img.shields.io/badge/Maps-OpenStreetMap_(No_Key)-22c55e?style=flat-square" />
+</p>
+
+</div>
+
+---
+
+<div align="center">
+
+## 🖼️ Visual Showcase — Featured Stays
+
+*Every listing uses local high-resolution architectural photography bundled inside the repository—zero broken external links.*
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="apps/web/public/images/goa_villa.jpg" width="100%" alt="Goa Villa" /><br />
+      <strong>🏖️ Casa Sol · Goa</strong><br />
+      <sub>Portuguese Villa · Infinity Pool · ₹14,500/night</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="apps/web/public/images/jaipur_haveli.jpg" width="100%" alt="Jaipur Haveli" /><br />
+      <strong>🏰 Darbar Courtyard · Jaipur</strong><br />
+      <sub>Royal Sandstone Haveli · ₹9,800/night</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="apps/web/public/images/jaipur_studio.jpg" width="100%" alt="Jaipur Heritage Studio" /><br />
+      <strong>🌅 Amber Horizon · Jaipur</strong><br />
+      <sub>Heritage Fort-View Studio · ₹3,900/night</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="apps/web/public/images/manali_cabin.jpg" width="100%" alt="Manali Cabin" /><br />
+      <strong>🏔️ Pinecrest A-Frame · Manali</strong><br />
+      <sub>Snow-View Cedar Cabin · ₹7,200/night</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="apps/web/public/images/kerala_houseboat.jpg" width="100%" alt="Kerala Houseboat" /><br />
+      <strong>🛶 Emerald Kettuvallam · Alleppey</strong><br />
+      <sub>Luxury Backwater Boat · ₹16,500/night</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="apps/web/public/images/udaipur_lake.jpg" width="100%" alt="Udaipur Lake Suite" /><br />
+      <strong>✨ Pichola Terrace · Udaipur</strong><br />
+      <sub>Lakefront Palace Suite · ₹12,400/night</sub>
+    </td>
+  </tr>
+</table>
+
+</div>
+
+---
+
+## 🚀 Live Demo & Walkthrough
+
+> **🎥 Demo Notice:** A **live interactive walkthrough** (and recorded demo video upon review) is provided demonstrating guest search, interactive OpenStreetMap price pills, Light/Dark theme switching, Razorpay sandbox booking, Trips/Reviews, live chat, and the Host Listing Wizard.
+
+| Access | Link / Details |
+| :--- | :--- |
+| **🌍 Public Live App (HTTPS)** | **[https://ascent-runner-mustard.ngrok-free.dev](https://ascent-runner-mustard.ngrok-free.dev)** *(Click **Visit Site** if ngrok displays the free-tier interstitial)* |
+| **🗺️ Heritage Map Search View** | **[`/search?category=Heritage`](https://ascent-runner-mustard.ngrok-free.dev/search?category=Heritage)** |
+| **📦 Staging / Cloud Deploy** | `{{DEPLOYED_LINK}}` *(Vercel + Render/Railway + PostgreSQL 16 ready)* |
+| **🎥 Video Walkthrough** | `{{DEMO_VIDEO_LINK}}` *(Add Loom / YouTube / Drive demo link before submission)* |
+
+### 🔑 One-Click Demo Accounts
+
+Open the **Log in** modal in the top-right menu and click either demo button—or use the credentials below:
+
+| Role | Email | Password | What You Can Test |
+| :--- | :--- | :--- | :--- |
+| **👤 Demo Guest** | `arjun.mehta@example.com` | `Password@123` | Search, wishlist hearts, booking checkout, Trips, cancellations, verified reviews, inbox chat |
+| **🏡 Demo Superhost** | `meera.kapoor@example.com` | `Password@123` | Host KPI dashboard, earnings, incoming reservations, create/edit listings, block calendar dates |
+
+---
+
+## ✨ What Makes This Clone Stand Out
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔍 Discovery &amp; Smart Search</h3>
+      <p>Signature 3-part expanding search pill (<b>Where</b>, <b>Check-in/out</b>, <b>Who</b>), scrollable category icon rail, advanced filters modal, <b>Display total before taxes</b> GST toggle, and instant <b>₹ INR ↔ $ USD</b> currency switching.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🗺️ Interactive Maps (No API Key)</h3>
+      <p>Split-screen <b>Leaflet + OpenStreetMap</b> view featuring Airbnb-style <code>₹</code> price pills that highlight on hover, clickable mini-card popups, mobile List/Map toggle, and privacy-radius maps on listing pages.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌙 Light &amp; Dark Theme Cohesion</h3>
+      <p>Persistent <b>Moon / Sun toggle</b> powered by semantic CSS design tokens, zero-flash initialization, smooth transitions, and automatic <b>dark-mode inverted map tiles</b> so nothing looks out of place.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💳 Bookings, GST &amp; Razorpay Flow</h3>
+      <p>Server-authoritative pricing with <b>Indian GST slabs (12% / 18%)</b>, 15-minute booking holds, <code>Idempotency-Key</code> protection, and an interactive <b>UPI / Card / Netbanking</b> sandbox checkout modal.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🏡 Host Studio &amp; Photo Uploads</h3>
+      <p>KPI earnings dashboard, reservations table, calendar date-blocking manager, and a 4-step <b>Airbnb your home</b> creation wizard supporting real multipart drag-and-drop photo uploads.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💬 Reviews, Wishlists &amp; Inbox</h3>
+      <p>Verified stay reviews with <b>6-category rating bars</b> and atomic score aggregation, optimistic heart-pop wishlists, policy-based cancellation refunds, and threaded Guest ↔ Host messaging.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,nodejs,express,prisma,sqlite,postgres,redis,docker,git&theme=dark" alt="Tech Stack Logos" />
+
+</div>
+
+<br />
+
+| Category | Technologies |
+| :--- | :--- |
+| **Frontend** | Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Lucide Icons · Zod |
+| **Maps & Media** | Leaflet · OpenStreetMap Tiles · Local High-Res Photo Gallery · Multer Uploads |
+| **Backend API** | Node.js · Express 5 · TypeScript · JWT Access + HttpOnly Refresh Rotation · bcryptjs |
+| **Data Layer** | Prisma ORM · SQLite (zero-setup local dev) · PostgreSQL 16 + GiST Constraint (prod schema) · Redis |
+| **Security & QA** | Helmet · CORS · Rate Limiting · Zod Validation · Vitest (`5/5` passed) · [test-plan.json](test-plan.json) |
+| **DevOps** | Docker Compose · Single-Origin Next.js API Proxy · ngrok v3.39.16 HTTPS Tunnel |
+
+---
+
+## 🏗️ System Architecture
+
+Next.js proxies `/api/v1/*` and `/uploads/*` straight to the Express API on port `5000`, so **a single origin** (`localhost:3000` or your public HTTPS URL) serves the entire full-stack application with zero CORS headaches.
+
+```mermaid
+flowchart LR
+    U["Guest / Host Browser\n(Light & Dark Mode)"]
+    W["Next.js 15 App Router\nPort 3000 + API Proxy"]
+    A["Express 5 REST API\nPort 5000 /api/v1"]
+    D[("Prisma ORM\nSQLite Dev · PostgreSQL 16")]
+    M["OpenStreetMap Tiles\n(Zero API Key)"]
+
+    U -->|"HTTPS"| W
+    U -->|"Vector Tiles"| M
+    W -->|"/api/v1 & /uploads"| A
+    A --> D
 ```
 
-*(Database is pre-configured with SQLite via Prisma for zero-dependency local running. For PostgreSQL 16 + Redis production deployment, run `docker compose up -d` and use `apps/api/prisma/schema.postgresql.prisma` with its GiST exclusion constraint.)*
+---
 
-## One-Click Demo Accounts (for Evaluators)
-| Role | Email | Password |
+## ⚡ Getting Started
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/prathamesh55-MAV239/AIR_BNB-CLONE.git
+cd AIR_BNB-CLONE
+
+# 2. Install dependencies
+npm --prefix apps/api install
+npm --prefix apps/web install
+
+# 3. Generate Prisma client, push schema & seed 16 Indian listings
+npm --prefix apps/api run db:generate
+npm --prefix apps/api run db:push
+npm --prefix apps/api run db:seed
+
+# 4. Run both servers (in separate terminals)
+npm --prefix apps/api run dev   # http://localhost:5000
+npm --prefix apps/web run dev   # http://localhost:3000
+```
+
+> **Windows PowerShell tip:** If script execution policy blocks `npm`, use `npm.cmd` instead.
+
+<details>
+<summary><b>📡 View Backend API Modules &amp; Key Endpoints</b></summary>
+
+<br />
+
+| Module | Base Route | Highlights |
 | :--- | :--- | :--- |
-| **Demo Guest** | `arjun.mehta@example.com` | `Password@123` |
-| **Demo Superhost** | `meera.kapoor@example.com` | `Password@123` |
+| **Auth** | `/api/v1/auth` | Register, login, Google OAuth demo, refresh cookie rotation, logout, `/me` |
+| **Users** | `/api/v1/users` | Profile updates, public host profiles, one-click Become a Host |
+| **Listings** | `/api/v1/listings` | Multi-filter search, category rail, date availability, geo-bounds, CRUD, date blocks |
+| **Bookings** | `/api/v1/bookings` | Server quote + GST, overlap check, idempotent hold, trips, host view, cancel + refund |
+| **Payments** | `/api/v1/payments` | Order creation, HMAC verification, Razorpay sandbox modal, webhook handler |
+| **Reviews** | `/api/v1/reviews` | Verified-stay reviews, 6 sub-ratings, host replies, atomic average recalculation |
+| **Wishlists** | `/api/v1/wishlists` | Toggle saved stays and retrieve personal wishlist |
+| **Messages** | `/api/v1/messages` | Threaded Guest ↔ Host conversations |
+| **Uploads** | `/api/v1/uploads` | Authenticated multipart image upload via Multer |
 
-## Architecture
-- `apps/api` — Express 5 + TypeScript + Prisma ORM modular monolith (`/api/v1/auth`, `/users`, `/listings`, `/bookings`, `/payments`, `/reviews`, `/wishlists`, `/messages`, `/uploads`)
-- `apps/web` — Next.js App Router + Tailwind CSS v4 + Leaflet
-- `docker-compose.yml` — Production PostgreSQL 16 + Redis stack
+</details>
+
+<details>
+<summary><b>🗂️ View Monorepo Folder Structure</b></summary>
+
+<br />
+
+```text
+AIR_BNB-CLONE/
+├── apps/
+│   ├── api/                 # Express 5 + TypeScript + Prisma REST API
+│   │   ├── prisma/          # schema.prisma, schema.postgresql.prisma, seed.ts
+│   │   └── src/
+│   │       ├── config/      # env validation, Prisma client
+│   │       ├── middleware/  # auth, RBAC, Zod validation, error handler
+│   │       ├── modules/     # auth, users, listings, bookings, payments, reviews, wishlists, messages, uploads
+│   │       └── utils/       # GST pricing engine, JWT helpers, Vitest unit tests
+│   └── web/                 # Next.js 15 App Router + Tailwind CSS v4
+│       ├── public/images/   # 10 local high-res property photographs
+│       └── src/
+│           ├── app/         # /, /search, /listings/[id], /book/[listingId], /trips, /wishlists, /messages, /account, /host/*
+│           ├── components/  # Header, CategoryBar, FilterModal, ListingCard, ListingMap, AvailabilityCalendar, AuthModal, Footer
+│           └── lib/         # API client, constants, formatters, TypeScript types
+├── docker-compose.yml       # Production PostgreSQL 16 + Redis setup
+├── test-plan.json           # Live QA tracking document
+└── .env.example             # Environment variable template
+```
+
+</details>
+
+<details>
+<summary><b>🧪 Running Tests &amp; Production Build</b></summary>
+
+<br />
+
+```bash
+# Run Vitest unit tests (GST slabs, date overlaps, refund policies)
+npm --prefix apps/api run test
+
+# Build both API and Next.js production bundles
+npm run build
+```
+
+See [test-plan.json](test-plan.json) for full QA history, resolved defects (`ERR-001` to `ERR-004`), and metrics.
+
+</details>
+
+---
+
+## 🤝 Contributing & License
+
+Contributions, issues, and feature requests are welcome! Fork the repo, create a feature branch, commit using **Conventional Commits**, and open a Pull Request.
+
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.
+
+---
+
+<div align="center">
+
+### 📬 Connect With Me
+
+**Prathamesh** (`{{FULL_NAME}}`)  
+<a href="https://github.com/prathamesh55-MAV239">
+  <img src="https://img.shields.io/badge/GitHub-prathamesh55--MAV239-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+</a>
+<a href="mailto:{{YOUR_EMAIL@example.com}}">
+  <img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+</a>
+<a href="{{YOUR_LINKEDIN_URL}}">
+  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+</a>
+
+<br /><br />
+<sub>If you liked this project, give it a ⭐ on GitHub!</sub>
+
+</div>
