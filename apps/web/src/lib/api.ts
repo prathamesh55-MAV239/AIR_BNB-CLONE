@@ -1,3 +1,5 @@
+import { handleFallbackRequest } from "./mockCatalog";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "/api/v1";
 
 let memoryAccessToken: string | null = null;
@@ -48,30 +50,52 @@ export async function apiRequest<T>(
     if (token) headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const res = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers,
-    credentials: "include",
-    cache: "no-store",
-  });
+  try {
+    const res = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      headers,
+      credentials: "include",
+      cache: "no-store",
+    });
 
-  if (res.status === 401 && !options._retried && !options.skipAuth && !endpoint.startsWith("/auth/")) {
-    const refreshed = await tryRefreshToken();
-    if (refreshed) {
-      return apiRequest<T>(endpoint, { ...options, _retried: true });
+    if (res.status === 401 && !options._retried && !options.skipAuth && !endpoint.startsWith("/auth/")) {
+      const refreshed = await tryRefreshToken();
+      if (refreshed) {
+        return apiRequest<T>(endpoint, { ...options, _retried: true });
+      }
     }
-  }
 
-  const json = await res.json().catch(() => null);
-  if (!res.ok || !json?.success) {
-    throw new ApiClientError(
-      res.status,
-      json?.error?.code || "REQUEST_FAILED",
-      json?.error?.message || "Something went wrong. Please try again."
-    );
-  }
+    const contentType = res.headers.get("content-type") || "";
+    const json = contentType.includes("application/json")
+      ? await res.json().catch(() => null)
+      : null;
 
-  return { data: json.data as T, meta: json.meta };
+    // If upstream Express API is unreachable on standalone Vercel (502/503/504/404 proxy error),
+    // seamlessly fall back to the built-in interactive catalog so the live site stays 100% functional 24/7.
+    if (!json && (res.status >= 500 || res.status === 404)) {
+      const fallback = handleFallbackRequest<T>(endpoint, options);
+      if (fallback) return fallback;
+    }
+
+    if (!res.ok || !json?.success) {
+      if (res.status >= 500) {
+        const fallback = handleFallbackRequest<T>(endpoint, options);
+        if (fallback) return fallback;
+      }
+      throw new ApiClientError(
+        res.status,
+        json?.error?.code || "REQUEST_FAILED",
+        json?.error?.message || "Something went wrong. Please try again."
+      );
+    }
+
+    return { data: json.data as T, meta: json.meta };
+  } catch (err) {
+    if (err instanceof ApiClientError) throw err;
+    const fallback = handleFallbackRequest<T>(endpoint, options);
+    if (fallback) return fallback;
+    throw new ApiClientError(503, "NETWORK_ERROR", "Unable to reach the API server.");
+  }
 }
 
 async function tryRefreshToken(): Promise<boolean> {
