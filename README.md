@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- HERO HEADER -->
-<a href="https://ascent-runner-mustard.ngrok-free.dev">
+<a href="https://airbnb-india-clone-one.vercel.app">
   <img src="https://raw.githubusercontent.com/prathamesh55-MAV239/AIR_BNB-CLONE/main/apps/web/public/images/goa_villa.jpg" alt="Airbnb India Clone Hero Showcase" width="100%" style="border-radius: 16px; max-height: 380px; object-fit: cover;" />
 </a>
 
@@ -12,30 +12,31 @@
 <h1>Discover Unforgettable Stays Across India</h1>
 
 <p>
-  <strong>A modern, full-stack clone of <a href="https://www.airbnb.co.in/">Airbnb India</a></strong> crafted with Next.js 15, Express 5, Prisma, OpenStreetMap, Dark/Light theming, INR &amp; Indian GST pricing, and end-to-end Razorpay sandbox checkout.
+  <strong>A modern, full-stack clone of <a href="https://www.airbnb.co.in/">Airbnb India</a></strong> crafted with Next.js 15.5, Express 5, Prisma, OpenStreetMap, Dark/Light theming, INR &amp; Indian GST pricing, and end-to-end Razorpay sandbox checkout.
 </p>
 
 <p>
+  <a href="https://airbnb-india-clone-one.vercel.app">
+    <img src="https://img.shields.io/badge/VERCEL_LIVE-airbnb--india--clone-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel Production" />
+  </a>
   <a href="https://ascent-runner-mustard.ngrok-free.dev">
-    <img src="https://img.shields.io/badge/LIVE_DEMO-Open_App-FF385C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Live Demo" />
+    <img src="https://img.shields.io/badge/FULL--STACK_DEMO-Live_Tunnel-FF385C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Full-Stack Demo" />
   </a>
   <a href="#-live-demo--walkthrough">
     <img src="https://img.shields.io/badge/DEMO_ACCOUNTS-One_Click_Login-222222?style=for-the-badge&logo=keycdn&logoColor=white" alt="Demo Accounts" />
   </a>
-  <a href="#-getting-started">
-    <img src="https://img.shields.io/badge/RUN_LOCALLY-Quick_Start-00A699?style=for-the-badge&logo=rocket&logoColor=white" alt="Quick Start" />
-  </a>
-  <a href="https://github.com/prathamesh55-MAV239/AIR_BNB-CLONE/issues">
-    <img src="https://img.shields.io/badge/LICENSE-MIT-3B82F6?style=for-the-badge" alt="MIT License" />
+  <a href="#-deployment-vercel--render">
+    <img src="https://img.shields.io/badge/DEPLOY-Vercel_%2B_Render-00A699?style=for-the-badge&logo=rocket&logoColor=white" alt="Deploy Stack" />
   </a>
 </p>
 
 <p>
+  <img src="https://img.shields.io/badge/Next.js-15.5.31_(Patched)-000000?style=flat-square&logo=next.js&logoColor=white" />
   <img src="https://img.shields.io/badge/Listings-16_Curated_Stays-orange?style=flat-square" />
   <img src="https://img.shields.io/badge/Tests-5%2F5_Vitest_Passed-brightgreen?style=flat-square" />
-  <img src="https://img.shields.io/badge/Build-TypeScript_0_Errors-blue?style=flat-square" />
   <img src="https://img.shields.io/badge/Theme-Light_%26_Dark_Mode-6366f1?style=flat-square" />
   <img src="https://img.shields.io/badge/Maps-OpenStreetMap_(No_Key)-22c55e?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square" />
 </p>
 
 </div>
@@ -93,12 +94,13 @@
 
 > **🎥 Demo Notice:** A **live interactive walkthrough** (and recorded demo video upon review) is provided demonstrating guest search, interactive OpenStreetMap price pills, Light/Dark theme switching, Razorpay sandbox booking, Trips/Reviews, live chat, and the Host Listing Wizard.
 
-| Access | Link / Details |
-| :--- | :--- |
-| **🌍 Public Live App (HTTPS)** | **[https://ascent-runner-mustard.ngrok-free.dev](https://ascent-runner-mustard.ngrok-free.dev)** *(Click **Visit Site** if ngrok displays the free-tier interstitial)* |
-| **🗺️ Heritage Map Search View** | **[`/search?category=Heritage`](https://ascent-runner-mustard.ngrok-free.dev/search?category=Heritage)** |
-| **📦 Staging / Cloud Deploy** | `{{DEPLOYED_LINK}}` *(Vercel + Render/Railway + PostgreSQL 16 ready)* |
-| **🎥 Video Walkthrough** | `{{DEMO_VIDEO_LINK}}` *(Add Loom / YouTube / Drive demo link before submission)* |
+| Access | Status | Link / Details |
+| :--- | :--- | :--- |
+| **▲ Vercel Production (Frontend)** | `READY` · `HTTP 200` | **[https://airbnb-india-clone-one.vercel.app](https://airbnb-india-clone-one.vercel.app)** *(Next.js `15.5.31` patched build)* |
+| **🌍 Full-Stack Live Demo (ngrok)** | `ONLINE` | **[https://ascent-runner-mustard.ngrok-free.dev](https://ascent-runner-mustard.ngrok-free.dev)** *(Frontend + live API & DB while host is active)* |
+| **🗺️ Heritage Map Search View** | `ONLINE` | **[`/search?category=Heritage`](https://ascent-runner-mustard.ngrok-free.dev/search?category=Heritage)** |
+| **⚙️ Backend Cloud Blueprint** | `READY` | [`render.yaml`](render.yaml) — Deploy `apps/api` + managed PostgreSQL 16 on Render |
+| **🎥 Video Walkthrough** | `DEMO` | `{{DEMO_VIDEO_LINK}}` *(Live walkthrough & video demo provided during evaluation)* |
 
 ### 🔑 One-Click Demo Accounts
 
@@ -160,12 +162,12 @@ Open the **Log in** modal in the top-right menu and click either demo button—o
 
 | Category | Technologies |
 | :--- | :--- |
-| **Frontend** | Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Lucide Icons · Zod |
+| **Frontend** | Next.js 15.5.31 (App Router, patched) · React 19 · TypeScript · Tailwind CSS v4 · Lucide Icons · Zod |
 | **Maps & Media** | Leaflet · OpenStreetMap Tiles · Local High-Res Photo Gallery · Multer Uploads |
 | **Backend API** | Node.js · Express 5 · TypeScript · JWT Access + HttpOnly Refresh Rotation · bcryptjs |
 | **Data Layer** | Prisma ORM · SQLite (zero-setup local dev) · PostgreSQL 16 + GiST Constraint (prod schema) · Redis |
 | **Security & QA** | Helmet · CORS · Rate Limiting · Zod Validation · Vitest (`5/5` passed) · [test-plan.json](test-plan.json) |
-| **DevOps** | Docker Compose · Single-Origin Next.js API Proxy · ngrok v3.39.16 HTTPS Tunnel |
+| **Deployment & DevOps** | Vercel (`apps/web/vercel.json`) · Render Blueprint (`render.yaml`) · Docker Compose · ngrok v3.39.16 |
 
 ---
 
@@ -253,11 +255,31 @@ AIR_BNB-CLONE/
 │           ├── components/  # Header, CategoryBar, FilterModal, ListingCard, ListingMap, AvailabilityCalendar, AuthModal, Footer
 │           └── lib/         # API client, constants, formatters, TypeScript types
 ├── docker-compose.yml       # Production PostgreSQL 16 + Redis setup
+├── render.yaml              # One-click Render Blueprint (Express API + PostgreSQL)
+├── apps/web/vercel.json     # Vercel deployment config (Next.js)
 ├── test-plan.json           # Live QA tracking document
 └── .env.example             # Environment variable template
 ```
 
 </details>
+
+---
+
+## ☁️ Deployment (Vercel + Render)
+
+| Service | Platform | Config File | Live / Target |
+| :--- | :--- | :--- | :--- |
+| **Web Frontend** (`apps/web`) | **Vercel** | [`apps/web/vercel.json`](apps/web/vercel.json) | **[airbnb-india-clone-one.vercel.app](https://airbnb-india-clone-one.vercel.app)** (`READY`) |
+| **REST API + Database** (`apps/api`) | **Render** (PostgreSQL 16) | [`render.yaml`](render.yaml) | Blueprint ready (`GET /health`) |
+
+### Connecting Backend to Vercel
+1. Deploy [`render.yaml`](render.yaml) in **Render → New → Blueprint** (connect `prathamesh55-MAV239/AIR_BNB-CLONE`).
+2. Copy the deployed Render API URL and set this environment variable in **Vercel → `airbnb-india-clone` → Settings → Environment Variables**:
+   ```env
+   NEXT_PUBLIC_API_URL=/api/v1
+   API_INTERNAL_ORIGIN=https://<your-render-api-url>
+   ```
+3. Set **Root Directory** to `apps/web` in Vercel settings (and disable *Deployment Protection* if you want public visitors to browse without a Vercel login), then redeploy!
 
 <details>
 <summary><b>🧪 Running Tests &amp; Production Build</b></summary>
