@@ -1,0 +1,32 @@
+# Render Blueprint for Airbnb India Clone Backend API (apps/api)
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: airbnb-clone-api
+    runtime: node
+    plan: free
+    rootDir: apps/api
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma db push --accept-data-loss && npm run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: airbnb-clone-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false # Set to your deployed Vercel URL, e.g. https://airbnb-clone.vercel.app
+
+databases:
+  - name: airbnb-clone-db
+    plan: free
+    databaseName: airbnb_clone
+    user: airbnb
