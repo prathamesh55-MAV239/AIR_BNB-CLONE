@@ -416,7 +416,7 @@ async function main() {
       amenities: ["wifi", "ac", "workspace", "kitchen", "self_checkin", "tv"],
       isGuestFavourite: false,
       avgRating: 4.82,
-      images: ["/images/jaipur_haveli.jpg", "/images/udaipur_lake.jpg", "/images/luxury_bedroom.jpg"],
+      images: ["/images/jaipur_studio.jpg", "/images/jaipur_haveli.jpg", "/images/udaipur_lake.jpg", "/images/luxury_bedroom.jpg"],
     },
     {
       ownerId: hostMeera.id,

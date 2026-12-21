@@ -3,7 +3,7 @@ import { Globe } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-[#DDDDDD] bg-[#F7F7F7] text-[#222222]">
+    <footer className="mt-16 border-t border-[#DDDDDD] bg-[#F7F7F7] surface-textured text-[#222222]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 pb-10 border-b border-[#DDDDDD]">
           <div>

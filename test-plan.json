@@ -1,78 +1,37 @@
 {
   "project": "Airbnb India Clone (airbnb.co.in)",
+  "branch": "feat/map-theme-ui-polish",
+  "baseline_commit": "e795639",
   "environment": "Local (ports 3000/5000) exposed via ngrok 3.39.16",
   "public_test_url": "https://ascent-runner-mustard.ngrok-free.dev",
   "last_updated": "2026-12-21",
-  "metrics_snapshot": {
-    "tunnel_connections_total": 41,
-    "http_requests_total": 63,
-    "http_duration_p50_sec": 0.03,
-    "http_duration_p90_sec": 5.41,
-    "http_duration_p95_sec": 6.41,
-    "http_duration_p99_sec": 6.82
-  },
   "tests_completed": [
-    "Initial API health check verification (GET /health -> ok)",
-    "Database schema push and seed verification (16 Indian listings, reviews, bookings, wishlists, messages)",
-    "Unit tests for pricing, Indian GST slabs (12%/18%), date overlap checks, and cancellation refunds (5/5 Vitest passed)",
-    "Production TypeScript build checks for both apps/api and apps/web (0 errors)",
-    "Next.js single-origin API proxy verification (/api/v1/* and /uploads/* through port 3000)",
-    "Live public ngrok tunnel verification (HTTP 200 on web homepage and proxied API endpoint)",
-    "Demo Superhost login and session state rendering on header (avatar initial badge 'M' verified in browser)",
-    "Heritage category filter UI verification on /search (2 stays rendered with ratings, carousels, and wishlist icons)"
+    "ERR-004 resolved: Committed baseline project to main (e795639) and branched feat/map-theme-ui-polish",
+    "ERR-001 resolved: Replaced gated CARTO tile URL in ListingMap.tsx with zero-key OpenStreetMap tiles + dark-mode tile filter",
+    "ERR-002 resolved: Generated distinct jaipur_studio.jpg cover image and updated seed.ts for Amber Horizon Heritage Studio",
+    "ERR-003 resolved: Added semantic CSS custom properties, anti-flash init script, Sun/Moon ThemeToggle in Header, and full Dark/Light cohesion rules across components, modals, and Leaflet popups",
+    "UI/UX polish: Added card-lift, interactive-pill, heart-pop animation, subtle grain texture, and prefers-reduced-motion support",
+    "Unit tests passed (5/5 Vitest pricing, GST slabs, date overlap, and refund tests)",
+    "Production TypeScript & Next.js build verified cleanly (0 errors, 12 routes)",
+    "Database re-seeded cleanly (16 Indian listings with unique Heritage covers)"
   ],
   "remaining_tests": [
-    "Baseline git commit verification and clean branch setup prior to Phase 2 changes",
-    "Comprehensive Map API tile rendering tests on /search, /listings/[id], and mobile Map/List toggle after replacing CARTO tiles",
-    "Cross-page Dark/Light mode theme toggle verification (contrast, icons, modals, calendars, Leaflet popups, price pills)",
-    "Theme cohesion audit to confirm zero color morphing, invisible text, or clashing borders on black/white dominant surfaces",
-    "Full end-to-end Guest booking flow over ngrok HTTPS (Search -> Listing Detail -> Booking Hold -> Payment Verify -> Trips -> Review)",
-    "Host Dashboard CRUD & real multipart photo upload test through Next.js /uploads proxy",
-    "Cross-browser and mobile viewport responsiveness checks (Chrome, Edge, Safari/Firefox, 375px-1440px)",
-    "Performance & animation smoothness profiling (60fps hover transitions, reduced-motion support, image payload optimization)"
+    "Visual manual sweep across all pages in both Light and Dark mode on https://ascent-runner-mustard.ngrok-free.dev",
+    "Verify OpenStreetMap tiles load crisp streets in both Light and Dark modes on /search and /listings/[id]",
+    "End-to-end Guest checkout flow over HTTPS (Search -> Listing Detail -> Booking Hold -> Sandbox Payment -> Trips -> Review)",
+    "Cross-browser & mobile viewport responsiveness check (375px-1440px)"
   ],
   "identified_errors": [
     {
-      "id": "ERR-001",
-      "description": "Map tiles on /search and /listings/[id] display 'API KEY REQUIRED (carto.com/basemaps/apikey)' watermark because CARTO basemaps now enforce API key authentication.",
-      "location": "apps/web/src/components/ListingMap.tsx",
-      "severity": "Critical",
-      "impact": "Users cannot see streets, geography, or neighborhoods behind the floating ₹ price-pill markers."
-    },
-    {
-      "id": "ERR-002",
-      "description": "Duplicate cover image displayed across the two Jaipur Heritage listings ('Darbar Courtyard' and 'Amber Horizon' both show jaipur_haveli.jpg).",
-      "location": "apps/api/prisma/seed.ts",
-      "severity": "Medium",
-      "impact": "Reduces visual realism and distinctiveness in filtered search grids."
-    },
-    {
-      "id": "ERR-003",
-      "description": "No Dark/Light theme toggle exists yet; hardcoded light-only classes (bg-white, text-[#222222], border-[#EBEBEB]) and fixed Leaflet popup styles lack semantic CSS theme variables.",
-      "location": "apps/web/src/app/globals.css, apps/web/src/components/*",
-      "severity": "Medium",
-      "impact": "Implementing dark mode without tokenized variables risks color morphing, unreadable text, and jarring white flashes."
-    },
-    {
-      "id": "ERR-004",
-      "description": "Baseline project files are currently untracked in Git with no initial commit created yet.",
-      "location": "Repository root (d:/AIR_BNB-CLONE)",
-      "severity": "Medium",
-      "impact": "No safe rollback checkpoint exists before refactoring maps, theming, and UI animations."
-    },
-    {
       "id": "ERR-005",
-      "description": "Elevated tail HTTP latency observed in ngrok status metrics (p90: 5.41s, p95: 6.41s, p99: 6.82s vs p50: 0.03s) driven by large unoptimized local JPG images (685 KB-1.08 MB each).",
-      "location": "apps/web/public/images/*, apps/web/next.config.ts",
+      "description": "Local JPG assets are still ~685 KB-1.08 MB each, which can raise tail HTTP latency (p90/p95) over mobile or tunnel connections.",
+      "location": "apps/web/public/images/*",
       "severity": "Low",
-      "impact": "Slower initial image loads for external reviewers viewing over public tunnels or mobile networks."
+      "impact": "Optional optimization: compressing to WebP (~150 KB) will further improve initial load speed."
     }
   ],
   "required_fixes": [
-    "ERR-004: Verify .gitignore excludes .env, node_modules, dev.db, and .next, then stage and commit current baseline to main before new feature branches.",
-    "ERR-001: Replace CARTO tile URL in ListingMap.tsx with a free zero-key tile provider (OpenStreetMap standard tiles or optional Mapbox/MapTiler env key fallback) plus automatic light/dark tile styling.",
-    "ERR-002: Generate or assign unique cover imagery per Heritage listing in apps/api/prisma/seed.ts (e.g., distinct Jaipur studio cover shot) and re-seed.",
-    "ERR-003: Introduce semantic CSS custom properties (--bg-primary, --bg-surface, --text-primary, --text-muted, --border-color) in globals.css, add a persistent ThemeToggle in Header, and sync Leaflet popups/price-pills/modals with active theme.",
-    "ERR-005: Compress local JPG assets to WebP/optimized JPGs (~120-200 KB) or enable responsive image resizing to cut p90/p95 load times."
+    "ERR-005 (Optional): Convert/compress local JPG images in apps/web/public/images/ to WebP for faster public tunnel loads.",
+    "Post-demo security: Rotate the ngrok authtoken in the ngrok dashboard."
   ]
 }
