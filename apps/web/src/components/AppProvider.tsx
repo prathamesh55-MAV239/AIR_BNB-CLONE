@@ -22,6 +22,8 @@ interface AppContextValue {
   authModalMode: "login" | "signup";
   openAuthModal: (mode?: "login" | "signup") => void;
   closeAuthModal: () => void;
+  theme: "light" | "dark";
+  toggleTheme: () => void;
   currency: CurrencyCode;
   setCurrency: (c: CurrencyCode) => void;
   showTotalWithTaxes: boolean;
@@ -38,6 +40,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [authLoading, setAuthLoading] = useState(true);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<"login" | "signup">("login");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [currency, setCurrencyState] = useState<CurrencyCode>("INR");
   const [showTotalWithTaxes, setShowTotalWithTaxes] = useState(false);
   const [savedIds, setSavedIds] = useState<Set<number>>(new Set());
@@ -84,8 +87,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const savedCurr = typeof window !== "undefined" ? localStorage.getItem("airbnb_currency") : null;
     if (savedCurr === "USD" || savedCurr === "INR") setCurrencyState(savedCurr);
+    const savedTheme = typeof window !== "undefined" ? localStorage.getItem("airbnb_theme") : null;
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme);
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
     refreshUser();
   }, [refreshUser]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next = prev === "light" ? "dark" : "light";
+      if (typeof window !== "undefined") {
+        localStorage.setItem("airbnb_theme", next);
+        document.documentElement.setAttribute("data-theme", next);
+      }
+      return next;
+    });
+  }, []);
 
   const setCurrency = useCallback((c: CurrencyCode) => {
     setCurrencyState(c);
@@ -166,6 +185,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         authModalMode,
         openAuthModal,
         closeAuthModal,
+        theme,
+        toggleTheme,
         currency,
         setCurrency,
         showTotalWithTaxes,

@@ -16,6 +16,7 @@ interface ListingCardProps {
 export function ListingCard({ listing, onHover, highlighted = false }: ListingCardProps) {
   const { currency, showTotalWithTaxes, savedIds, toggleWishlist } = useApp();
   const [imgIdx, setImgIdx] = useState(0);
+  const [heartAnim, setHeartAnim] = useState(false);
 
   const images = listing.images?.length ? listing.images : [{ id: 0, imageUrl: "/images/udaipur_lake.jpg", orderIndex: 0, isCover: true }];
   const saved = savedIds.has(listing.id) || Boolean(listing.isSaved && !savedIds.size && false);
@@ -39,6 +40,8 @@ export function ListingCard({ listing, onHover, highlighted = false }: ListingCa
   async function onHeart(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
+    setHeartAnim(true);
+    setTimeout(() => setHeartAnim(false), 350);
     await toggleWishlist(listing.id);
   }
 
@@ -48,8 +51,8 @@ export function ListingCard({ listing, onHover, highlighted = false }: ListingCa
       onMouseEnter={() => onHover?.(listing.id)}
       onMouseLeave={() => onHover?.(null)}
       className={cn(
-        "group block rounded-2xl transition-transform duration-200",
-        highlighted && "ring-2 ring-[#222222] ring-offset-4"
+        "group block rounded-2xl card-lift",
+        highlighted && "ring-2 ring-[#FF385C] ring-offset-4"
       )}
     >
       {/* Image Carousel Frame */}
@@ -63,7 +66,7 @@ export function ListingCard({ listing, onHover, highlighted = false }: ListingCa
 
         {/* Guest Favourite Badge */}
         {listing.isGuestFavourite && (
-          <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#222222] shadow-sm backdrop-blur-sm">
+          <div className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#222222] shadow-sm backdrop-blur-sm transition-transform duration-200 group-hover:scale-105">
             Guest favourite
           </div>
         )}
@@ -72,7 +75,10 @@ export function ListingCard({ listing, onHover, highlighted = false }: ListingCa
         <button
           onClick={onHeart}
           aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
-          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center transition-transform active:scale-90 hover:scale-110"
+          className={cn(
+            "absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center transition-transform active:scale-90 hover:scale-110",
+            heartAnim && "animate-heart-pop"
+          )}
         >
           <Heart
             className={cn(

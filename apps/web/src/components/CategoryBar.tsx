@@ -117,7 +117,7 @@ export function CategoryBar({
         {/* Filters Trigger */}
         <button
           onClick={onOpenFilters}
-          className="relative flex shrink-0 items-center gap-2 rounded-xl border border-[#DDDDDD] bg-white px-4 py-2.5 text-xs font-semibold text-[#222222] hover:border-[#222222] transition"
+          className="interactive-pill relative flex shrink-0 items-center gap-2 rounded-xl border border-[#DDDDDD] bg-white px-4 py-2.5 text-xs font-semibold text-[#222222] hover:border-[#222222]"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Filters</span>

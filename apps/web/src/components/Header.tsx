@@ -17,6 +17,8 @@ import {
   LogOut,
   PlusCircle,
   Settings,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { POPULAR_DESTINATIONS } from "@/lib/constants";
@@ -47,7 +49,7 @@ function AirbnbLogo() {
 export function Header({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, logout, openAuthModal, currency, setCurrency } = useApp();
+  const { user, logout, openAuthModal, currency, setCurrency, theme, toggleTheme } = useApp();
 
   const [tab, setTab] = useState<"stays" | "experiences">("stays");
   const [expanded, setExpanded] = useState(false);
@@ -175,6 +177,20 @@ export function Header({ compact = false }: { compact?: boolean }) {
             >
               Airbnb your home
             </Link>
+
+            {/* Theme Toggle (Light / Dark Mode) */}
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="interactive-pill flex h-10 w-10 items-center justify-center rounded-full border border-transparent hover:border-[#DDDDDD] hover:bg-[#F7F7F7]"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-[18px] w-[18px] text-amber-400 transition-transform duration-300 rotate-0" />
+              ) : (
+                <Moon className="h-[18px] w-[18px] text-[#222222] transition-transform duration-300" />
+              )}
+            </button>
 
             {/* Currency & Locale Switcher */}
             <div className="relative">
