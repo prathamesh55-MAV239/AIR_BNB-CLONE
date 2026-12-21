@@ -96,10 +96,10 @@
 
 | Access | Status | Link / Details |
 | :--- | :--- | :--- |
-| **▲ Vercel Production (Frontend)** | `READY` · `HTTP 200` | **[https://airbnb-india-clone-one.vercel.app](https://airbnb-india-clone-one.vercel.app)** *(Next.js `15.5.31` patched build)* |
-| **🌍 Full-Stack Live Demo (ngrok)** | `ONLINE` | **[https://ascent-runner-mustard.ngrok-free.dev](https://ascent-runner-mustard.ngrok-free.dev)** *(Frontend + live API & DB while host is active)* |
-| **🗺️ Heritage Map Search View** | `ONLINE` | **[`/search?category=Heritage`](https://ascent-runner-mustard.ngrok-free.dev/search?category=Heritage)** |
-| **⚙️ Backend Cloud Blueprint** | `READY` | [`render.yaml`](render.yaml) — Deploy `apps/api` + managed PostgreSQL 16 on Render |
+| **▲ Vercel Production (24/7 Live)** | `READY` · `HTTP 200` | **[https://airbnb-india-clone-one.vercel.app](https://airbnb-india-clone-one.vercel.app)** *(Next.js `15.5.31` · Live 16-stay catalog, maps, filters, Dark/Light mode & sandbox checkout)* |
+| **🌍 Full-Stack Live Demo (ngrok)** | `ONLINE` | **[https://ascent-runner-mustard.ngrok-free.dev](https://ascent-runner-mustard.ngrok-free.dev)** *(Frontend + live Express/SQLite API & DB while host is active)* |
+| **🗺️ Heritage Map Search (Vercel)** | `READY` | **[`/search?category=Heritage`](https://airbnb-india-clone-one.vercel.app/search?category=Heritage)** |
+| **⚙️ Backend Cloud Blueprint** | `READY` | [`render.yaml`](render.yaml) — Optional 1-click Render deploy for persistent PostgreSQL 16 |
 | **🎥 Video Walkthrough** | `DEMO` | `{{DEMO_VIDEO_LINK}}` *(Live walkthrough & video demo provided during evaluation)* |
 
 ### 🔑 One-Click Demo Accounts
