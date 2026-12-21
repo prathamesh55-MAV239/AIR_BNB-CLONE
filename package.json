@@ -1,0 +1,16 @@
+{
+  "name": "airbnb-clone-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Airbnb India (airbnb.co.in) clone — Next.js App Router + Express + TypeScript + Prisma",
+  "scripts": {
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "build:api": "npm --prefix apps/api run build",
+    "build:web": "npm --prefix apps/web run build",
+    "build": "npm run build:api && npm run build:web",
+    "db:push": "npm --prefix apps/api run db:push",
+    "db:seed": "npm --prefix apps/api run db:seed",
+    "test:api": "npm --prefix apps/api run test"
+  }
+}

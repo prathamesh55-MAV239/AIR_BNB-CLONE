@@ -1,0 +1,107 @@
+// Production PostgreSQL 16 Reference Schema
+// After switching DATABASE_URL to PostgreSQL, run the migration SQL below to enable
+// atomic double-booking prevention:
+//
+//   CREATE EXTENSION IF NOT EXISTS btree_gist;
+//   ALTER TABLE bookings
+//     ADD CONSTRAINT no_overlapping_active_bookings
+//     EXCLUDE USING gist (
+//       listing_id WITH =,
+//       daterange(check_in::date, check_out::date, '[)') WITH &&
+//     )
+//     WHERE (status IN ('PENDING_PAYMENT', 'CONFIRMED'));
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           BigInt         @id @default(autoincrement())
+  email        String         @unique
+  passwordHash String?        @map("password_hash")
+  authProvider String         @default("LOCAL") @map("auth_provider")
+  fullName     String         @map("full_name")
+  phone        String?
+  avatarUrl    String?        @map("avatar_url")
+  bio          String?
+  role         String         @default("GUEST")
+  isSuperhost  Boolean        @default(false) @map("is_superhost")
+  isVerified   Boolean        @default(true) @map("is_verified")
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  listings Listing[]
+  bookings Booking[]
+  reviews  Review[]
+
+  @@map("users")
+}
+
+model Listing {
+  id            BigInt    @id @default(autoincrement())
+  ownerId       BigInt    @map("owner_id")
+  title         String    @db.VarChar(255)
+  description   String
+  pricePerNight Decimal   @map("price_per_night") @db.Decimal(12, 2)
+  cleaningFee   Decimal   @default(0) @map("cleaning_fee") @db.Decimal(12, 2)
+  currency      String    @default("INR") @db.Char(3)
+  city          String    @db.VarChar(100)
+  state         String    @db.VarChar(100)
+  country       String    @default("India") @db.VarChar(100)
+  latitude      Decimal   @db.Decimal(10, 7)
+  longitude     Decimal   @db.Decimal(10, 7)
+  maxGuests     Int       @map("max_guests")
+  amenities     String[]
+  status        String    @default("PUBLISHED")
+  avgRating     Decimal   @default(0) @map("avg_rating") @db.Decimal(3, 2)
+  reviewCount   Int       @default(0) @map("review_count")
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamptz(6)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  owner    User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+  reviews  Review[]
+
+  @@index([status, city, maxGuests, pricePerNight])
+  @@map("listings")
+}
+
+model Booking {
+  id            BigInt   @id @default(autoincrement())
+  listingId     BigInt   @map("listing_id")
+  guestId       BigInt   @map("guest_id")
+  checkIn       DateTime @map("check_in") @db.Date
+  checkOut      DateTime @map("check_out") @db.Date
+  totalAmount   Decimal  @map("total_amount") @db.Decimal(12, 2)
+  status        String   @default("PENDING_PAYMENT")
+  idempotencyKey String? @unique @map("idempotency_key")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  guest   User    @relation(fields: [guestId], references: [id], onDelete: Restrict)
+  review  Review?
+
+  @@map("bookings")
+}
+
+model Review {
+  id            BigInt   @id @default(autoincrement())
+  bookingId     BigInt   @unique @map("booking_id")
+  listingId     BigInt   @map("listing_id")
+  authorId      BigInt   @map("author_id")
+  ratingOverall Int      @map("rating_overall")
+  comment       String
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
